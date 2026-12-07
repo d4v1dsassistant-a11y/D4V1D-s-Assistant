@@ -17,6 +17,14 @@ Entry fields:
 CHANGES = [
     {
         "date": "2026-12-07",
+        "title": "Fix: AI could not finish commands like /mute",
+        "tags": ["Fix", "Commands"],
+        "summary": "Commands run by the AI crashed after doing their job ('NoneType' has no attribute 'resource'). They now finish and reply normally.",
+        "details": ["The AI's stand-in for a slash command now returns what newer discord.py expects when a command replies."],
+        "files": ["utils/console_runner.py"],
+    },
+    {
+        "date": "2026-12-07",
         "title": "Easy rebranding: just a name and a logo",
         "tags": ["Admin", "Dashboard"],
         "summary": "Set BOT_NAME and drop in your logo. Empty BOT_NAME = Pixel Bot.",
