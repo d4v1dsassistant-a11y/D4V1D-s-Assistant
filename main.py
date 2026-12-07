@@ -114,6 +114,11 @@ async def on_ready():
     logger.info(f"Logged in as {bot.user} ({bot.user.id})")
     await _leave_unallowed_guilds()
     try:
+        from utils.brand_sync import sync_profile
+        await sync_profile(bot)
+    except Exception as e:
+        logger.warning(f"Brand sync failed: {e}")
+    try:
         synced = await bot.tree.sync()
         logger.info(f"Synced {len(synced)} slash command(s).")
     except Exception as e:

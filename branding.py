@@ -1,32 +1,19 @@
-"""Branding for the whole site — name, logo, favicon.
+"""Branding: the bot's name and logo, shown everywhere (dashboard, pages, the AI).
 
-This is the ONE file you edit when you resell or rename the bot.
+To rebrand you only need two things:
+  1. BOT_NAME in your env vars. Empty = "Pixel Bot".
+  2. Your logo saved as dashboard/static/logo.png (also used as the favicon).
 
-WHAT TO DO
-----------
-1. Set NAME below to whatever you want shown everywhere on the site
-   (page titles, sidebar, landing page, login page, privacy/terms, etc.).
-   Leave it empty ("") to use the default: "ParrotSMP Bot".
-
-2. Replace the file dashboard/static/logo.png with your own logo. That one
-   file is used as BOTH the in-page logo and the favicon by default. You
-   don't have to touch any code or any template.
-
-3. (Optional) If you want different files for the in-page logo and the
-   favicon, drop both into dashboard/static/ and set LOGO_FILE and
-   FAVICON_FILE below to their filenames. Both must live in
-   dashboard/static/.
-
-That's it. Every page picks the new name + logo + favicon up on the next
-request — no restart needed (templates read these values at render time).
+If BOT_NAME is set, the bot also renames itself and sets its avatar on Discord from the
+same name and logo (see utils/brand_sync.py).
 """
 import os
 
-# ─── Edit these three lines ────────────────────────────────────────────────
-NAME = os.getenv("BOT_NAME", "ParrotSMP Bot").strip()   # shown everywhere; "" = default below
+DEFAULT_NAME = "Pixel Bot"
+NAME = os.getenv("BOT_NAME", "").strip()                        # empty = Pixel Bot
+# Rarely needed: use different files from dashboard/static/ for the logo / favicon.
 LOGO_FILE = os.getenv("BOT_LOGO_FILE", "logo.png").strip() or "logo.png"
 FAVICON_FILE = os.getenv("BOT_FAVICON_FILE", "logo.png").strip() or "logo.png"
-# ────────────────────────────────────────────────────────────────────────────
 
 # ─── Private bot (one server only) ─────────────────────────────────────────
 # Set GUILD_ID (in .env / Railway variables) to the ID of YOUR server and the bot becomes
@@ -41,8 +28,6 @@ FAVICON_FILE = os.getenv("BOT_FAVICON_FILE", "logo.png").strip() or "logo.png"
 GUILD_ID_RAW = os.getenv("GUILD_ID", "").strip()
 _PRIVATE_FLAG = os.getenv("BOT_PRIVATE", "").strip().lower()
 # ────────────────────────────────────────────────────────────────────────────
-
-DEFAULT_NAME = "ParrotSMP Bot"
 
 
 def guild_id():
@@ -68,7 +53,7 @@ def guild_allowed(gid) -> bool:
 
 
 def name() -> str:
-    """The bot's display name (defaults to 'Pixel Bot' when NAME is empty)."""
+    """The bot's display name (Pixel Bot when BOT_NAME is empty)."""
     return NAME or DEFAULT_NAME
 
 

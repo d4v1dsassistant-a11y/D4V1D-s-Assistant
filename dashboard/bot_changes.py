@@ -17,6 +17,18 @@ Entry fields:
 CHANGES = [
     {
         "date": "2026-12-07",
+        "title": "Easy rebranding: just a name and a logo",
+        "tags": ["Admin", "Dashboard"],
+        "summary": "Set BOT_NAME and drop in your logo. Empty BOT_NAME = Pixel Bot.",
+        "details": [
+            "BOT_NAME in the env sets the name shown on every page and used by the AI.",
+            "Your logo is dashboard/static/logo.png (also the favicon).",
+            "When BOT_NAME is set, the bot also sets its own Discord name and avatar from them. Only what changed is updated.",
+        ],
+        "files": ["branding.py", "utils/brand_sync.py", "main.py", ".env.example"],
+    },
+    {
+        "date": "2026-12-07",
         "title": "Admin Health: database health",
         "tags": ["Admin", "Fix"],
         "summary": "The admin Health tab now has a Database health section, and the MongoDB check on it is fixed.",
