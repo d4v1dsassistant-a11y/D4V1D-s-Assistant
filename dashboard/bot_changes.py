@@ -16,7 +16,35 @@ Entry fields:
 
 CHANGES = [
     {
-        "date": "2026-12-10",
+        "date": "2026-12-12",
+        "title": "Fix: empty channel and role lists on the Schematics and Market pages",
+        "tags": ["Dashboard", "Fix"],
+        "summary": "The channel and role pickers on the Schematics page (forward / post channel, staff role) and on the Market page were empty. They now list the server's channels and roles.",
+        "details": [
+            "Cause: the pickers read channels from a dashboard object that only holds the server's id, name and permissions, so the list came back empty without an error.",
+            "They now use the same cached Discord lookup as the other dashboard pages: text and announcement channels in server order, roles highest first, without @everyone.",
+            "If Discord can't be reached the pickers stay empty and the page still loads, as before.",
+        ],
+        "files": ["dashboard/extras.py", "tests/test_schematic_points.py"],
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Fix: footer links taking up space beside the page, and mobile layout differences",
+        "tags": ["Dashboard", "Fix"],
+        "summary": "The Privacy / Terms / Support footer no longer shows as a block beside the content on dashboard pages, and several pages that looked different on phones now match the rest.",
+        "details": [
+            "Six pages with the sidebar (AI chat, Build Service, Build Tracker, Market, Schematics, Setup) also loaded the public footer, which became an extra column on desktop and an extra block on phones. The links stay in the sidebar, as on every other page.",
+            "On phones the sidebar links stay hidden, as before. In the desktop sidebar they are a bit smaller.",
+            "The transcript page had its own copy of the mobile menu rules and looked different from other pages; it now uses the shared stylesheet.",
+            "Admin, blacklist and security grids with a desktop-only layout now stack on small screens, and fixed-width inputs can no longer push a phone screen sideways.",
+            "No settings, buttons or features changed.",
+        ],
+        "files": ["dashboard/static/style.css", "dashboard/templates/ai_chat.html", "dashboard/templates/build_service.html",
+                  "dashboard/templates/build_tracker.html", "dashboard/templates/market.html", "dashboard/templates/schematics.html",
+                  "dashboard/templates/setup.html", "dashboard/templates/transcript.html"],
+    },
+    {
+        "date": "2026-12-12",
         "title": "Schematic posting: the Donut Network version replaces the old registry",
         "tags": ["Commands", "Dashboard", "Staff", "Database"],
         "summary": "Staff forward a schematic and the bot renames the file and posts one clean numbered message in the paired post channel, with the title and creator found automatically. The old SN-card registry is gone.",
@@ -28,6 +56,7 @@ CHANGES = [
             "Who may use it: the server owner and the picked role (Administrator / Manage Server are still not a bypass). Points go to the staff member who forwarded it.",
             "Your old setup is carried over once: watch channels become pairs with the same post channel, the role stays, and the number counter continues. Old records stay listed.",
             "/schematic edit now takes title, creator, description and new_number (no more original SN or points). The AI's schematics lookup uses the same numbers.",
+            "The Schematics dashboard page keeps this bot's own look (same styles and layout as before); only its content is new.",
         ],
         "commands": ["/schematic leaderboard", "/schematic edit", "/schematic delete"],
         "files": ["cogs/schematics.py", "utils/schematic_parse.py", "utils/schematic_points.py",
