@@ -474,21 +474,30 @@ def _discord_session():
 
 
 def _text_channels(guild):
-    out = []
+    """Text + announcement channels of the server, [{"id","name"}], via the bot's cached REST lookup
+    (the same source every other dashboard page uses). The dashboard's `guild` object only carries
+    id / name / permissions, so it has no channel list of its own."""
     if guild is None:
-        return out
+        return []
     try:
-        for ch in guild.text_channels:
-            out.append({"id": str(ch.id), "name": ch.name})
+        from utils.helpers import get_guild_channels
+        chans = sorted((c for c in get_guild_channels(int(guild.id)) if c.get("type") in (0, 5)),
+                       key=lambda c: c.get("position", 0))
+        return [{"id": str(c["id"]), "name": c.get("name", "")} for c in chans]
     except Exception:
-        pass
-    return out
+        return []
 
 
 def _guild_roles(guild):
-    out = []
+    """Roles of the server (without @everyone), [{"id","name"}], highest first. Same source as above."""
     if guild is None:
-        return out
+        return []
+    try:
+        from utils.helpers import get_guild_roles
+        roles = sorted(get_guild_roles(int(guild.id)), key=lambda r: -r.get("position", 0))
+        return [{"id": str(r["id"]), "name": r.get("name", "")} for r in roles]
+    except Exception:
+        return []
     try:
         for r in guild.roles:
             if r.name != "@everyone":

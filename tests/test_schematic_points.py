@@ -112,6 +112,26 @@ class CogHelperTests(unittest.TestCase):
         self.assertEqual(S.reserve_record(db, "9", {"guild_id": "9", "source_message_id": "x"}, None), 42)
 
 
+class DashboardPickerTests(unittest.TestCase):
+    """The channel / role pickers must be filled from the bot's REST lookup, not from the guild object
+    (which only has id / name / permissions)."""
+
+    def test_pickers_use_the_rest_helpers(self):
+        from unittest import mock
+        from dashboard import extras
+        guild = type("G", (), {"id": 5, "name": "x"})()
+        chans = [{"id": 2, "name": "b", "type": 0, "position": 2}, {"id": 1, "name": "a", "type": 5, "position": 1},
+                 {"id": 3, "name": "voice", "type": 2, "position": 0}, {"id": 4, "name": "cat", "type": 4, "position": 0}]
+        roles = [{"id": 7, "name": "low", "position": 1}, {"id": 8, "name": "high", "position": 9}]
+        with mock.patch("utils.helpers.get_guild_channels", return_value=chans), \
+                mock.patch("utils.helpers.get_guild_roles", return_value=roles):
+            self.assertEqual(extras._text_channels(guild), [{"id": "1", "name": "a"}, {"id": "2", "name": "b"}])
+            self.assertEqual([r["id"] for r in extras._guild_roles(guild)], ["8", "7"])
+        with mock.patch("utils.helpers.get_guild_channels", side_effect=RuntimeError("discord down")):
+            self.assertEqual(extras._text_channels(guild), [])
+        self.assertEqual(extras._text_channels(None), [])
+
+
 class PostOrderTests(unittest.TestCase):
     POSTER = "123456789012345678"
 
